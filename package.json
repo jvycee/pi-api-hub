@@ -1,93 +1,94 @@
 {
-    "name": "pi-api-hub",
-    "version": "1.0.0",
-    "description": "API Middleware and MCP Server for HubSpot and Anthropic APIs",
-    "main": "app.js",
-    "scripts": {
-        "start": "NODE_ENV=production node --max-old-space-size=4096 cluster.js",
-        "dev": "nodemon cluster.js",
-        "single": "node app.js",
-        "mcp": "node mcp-server/server.js",
-        "mcp:hybrid": "node mcp-server/hybrid-server.js",
-        "mcp:setup-claude": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); c.generateConfig('claude_desktop', c.configs.claude_desktop).then(config => c.mergeConfig('claude_desktop', config)).then(config => c.writeConfig('claude_desktop', config)).then(() => console.log('✅ Claude Desktop MCP setup complete! Restart Claude Desktop to see HubSpot tools.')).catch(console.error);\"",
-        "mcp:setup-cursor": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); c.generateConfig('cursor', c.configs.cursor).then(config => c.mergeConfig('cursor', config)).then(config => c.writeConfig('cursor', config)).then(() => console.log('✅ Cursor MCP setup complete! Restart Cursor to see HubSpot tools.')).catch(console.error);\"",
-        "mcp:status": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); c.getStatus().then(status => console.log(JSON.stringify(status, null, 2))).catch(console.error);\"",
-        "mcp:env-template": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); console.log(c.generateEnvTemplate());\"",
-        "test": "jest --maxWorkers=2",
-        "test:unit": "jest tests/unit/ --maxWorkers=2",
-        "test:integration": "jest tests/integration/ --maxWorkers=2",
-        "test:watch": "jest --watch --maxWorkers=1",
-        "test:coverage": "jest --coverage --maxWorkers=2",
-        "mark": "node bin/talk-to-mark.js",
-        "chat": "node bin/talk-to-mark.js",
-        "mark2": "node bin/talk-to-mark2.js",
-        "chat2": "node bin/talk-to-mark2.js",
-        "ops": "./scripts/ops-toolkit.sh",
-        "deploy": "./scripts/ops-toolkit.sh deploy",
-        "status": "./scripts/ops-toolkit.sh status",
-        "test:deployment": "./scripts/ops-toolkit.sh test",
-        "monitor": "./scripts/ops-toolkit.sh monitor",
-        "ssl": "./scripts/ops-toolkit.sh ssl"
-    },
-    "keywords": [
-        "api",
-        "middleware",
-        "mcp",
-        "hubspot",
-        "anthropic"
+  "name": "pi-api-hub",
+  "version": "1.0.0",
+  "description": "API Middleware and MCP Server for HubSpot and Anthropic APIs",
+  "main": "app.js",
+  "scripts": {
+    "start": "NODE_ENV=production node --max-old-space-size=4096 cluster.js",
+    "dev": "nodemon cluster.js",
+    "single": "node app.js",
+    "mcp": "node mcp-server/server.js",
+    "mcp:hybrid": "node mcp-server/hybrid-server.js",
+    "mcp:setup-claude": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); c.generateConfig('claude_desktop', c.configs.claude_desktop).then(config => c.mergeConfig('claude_desktop', config)).then(config => c.writeConfig('claude_desktop', config)).then(() => console.log('✅ Claude Desktop MCP setup complete! Restart Claude Desktop to see HubSpot tools.')).catch(console.error);\"",
+    "mcp:setup-cursor": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); c.generateConfig('cursor', c.configs.cursor).then(config => c.mergeConfig('cursor', config)).then(config => c.writeConfig('cursor', config)).then(() => console.log('✅ Cursor MCP setup complete! Restart Cursor to see HubSpot tools.')).catch(console.error);\"",
+    "mcp:status": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); c.getStatus().then(status => console.log(JSON.stringify(status, null, 2))).catch(console.error);\"",
+    "mcp:env-template": "node -e \"const MCPClientConfig = require('./helpers/mcp-client-config'); const c = new MCPClientConfig(); console.log(c.generateEnvTemplate());\"",
+    "test": "jest --maxWorkers=2",
+    "test:unit": "jest tests/unit/ --maxWorkers=2",
+    "test:integration": "jest tests/integration/ --maxWorkers=2",
+    "test:watch": "jest --watch --maxWorkers=1",
+    "test:coverage": "jest --coverage --maxWorkers=2",
+    "mark": "node bin/talk-to-mark.js",
+    "chat": "node bin/talk-to-mark.js",
+    "mark2": "node bin/talk-to-mark2.js",
+    "chat2": "node bin/talk-to-mark2.js",
+    "ops": "./scripts/ops-toolkit.sh",
+    "deploy": "./scripts/ops-toolkit.sh deploy",
+    "status": "./scripts/ops-toolkit.sh status",
+    "test:deployment": "./scripts/ops-toolkit.sh test",
+    "monitor": "./scripts/ops-toolkit.sh monitor",
+    "ssl": "./scripts/ops-toolkit.sh ssl",
+    "check:audit-floors": "node scripts/check-audit-floors.mjs"
+  },
+  "keywords": [
+    "api",
+    "middleware",
+    "mcp",
+    "hubspot",
+    "anthropic"
+  ],
+  "author": "jvycee",
+  "license": "MIT",
+  "dependencies": {
+    "@hubspot/mcp-server": "^0.4.0",
+    "@modelcontextprotocol/sdk": "^0.4.0",
+    "@slack/web-api": "^6.12.0",
+    "axios": "^1.6.2",
+    "bcryptjs": "^2.4.3",
+    "chalk": "^4.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "fs-extra": "^11.1.1",
+    "joi": "^17.13.3",
+    "jose": "^5.1.3",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.7",
+    "pdfkit": "^0.14.0",
+    "qrcode": "^1.5.3",
+    "redis": "^5.6.0",
+    "speakeasy": "^2.0.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
     ],
-    "author": "jvycee",
-    "license": "MIT",
-    "dependencies": {
-        "@hubspot/mcp-server": "^0.4.0",
-        "@modelcontextprotocol/sdk": "^0.4.0",
-        "@slack/web-api": "^6.12.0",
-        "axios": "^1.6.2",
-        "bcryptjs": "^2.4.3",
-        "chalk": "^4.1.2",
-        "cors": "^2.8.5",
-        "dotenv": "^16.3.1",
-        "exceljs": "^4.4.0",
-        "express": "^4.18.2",
-        "express-rate-limit": "^7.1.5",
-        "fs-extra": "^11.1.1",
-        "joi": "^17.13.3",
-        "jose": "^5.1.3",
-        "jsonwebtoken": "^9.0.2",
-        "node-cron": "^3.0.3",
-        "nodemailer": "^6.9.7",
-        "pdfkit": "^0.14.0",
-        "qrcode": "^1.5.3",
-        "redis": "^5.6.0",
-        "speakeasy": "^2.0.0",
-        "winston": "^3.11.0"
-    },
-    "devDependencies": {
-        "jest": "^29.7.0",
-        "nodemon": "^3.0.2",
-        "supertest": "^6.3.3"
-    },
-    "jest": {
-        "testEnvironment": "node",
-        "testMatch": [
-            "**/tests/**/*.test.js"
-        ],
-        "collectCoverageFrom": [
-            "middleware/**/*.js",
-            "helpers/**/*.js",
-            "monitoring/**/*.js",
-            "shared/**/*.js",
-            "app.js",
-            "cluster.js"
-        ],
-        "coverageDirectory": "coverage",
-        "coverageReporters": [
-            "text",
-            "lcov",
-            "html"
-        ],
-        "setupFilesAfterEnv": [
-            "<rootDir>/tests/setup.js"
-        ]
-    }
+    "collectCoverageFrom": [
+      "middleware/**/*.js",
+      "helpers/**/*.js",
+      "monitoring/**/*.js",
+      "shared/**/*.js",
+      "app.js",
+      "cluster.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/tests/setup.js"
+    ]
+  }
 }
