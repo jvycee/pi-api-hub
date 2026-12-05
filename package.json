@@ -4,6 +4,7 @@
     "description": "API Middleware and MCP Server for HubSpot and Anthropic APIs",
     "main": "app.js",
     "scripts": {
+        "check:audit-floors": "node scripts/check-audit-floors.mjs",
         "start": "NODE_ENV=production node --max-old-space-size=4096 cluster.js",
         "dev": "nodemon cluster.js",
         "single": "node app.js",
@@ -89,5 +90,8 @@
         "setupFilesAfterEnv": [
             "<rootDir>/tests/setup.js"
         ]
+    },
+    "overrides": {
+        "cross-spawn@<7.1.1": "^7.1.1"
     }
 }
